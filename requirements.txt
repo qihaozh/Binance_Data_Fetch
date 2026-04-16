@@ -1,0 +1,5 @@
+httpx==0.28.1
+websockets==15.0.1
+pyarrow==19.0.1
+PyYAML==6.0.2
+tenacity==9.0.0

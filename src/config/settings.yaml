@@ -1,0 +1,45 @@
+market:
+  symbol: ETHUSDT
+  futures_base_url: https://fapi.binance.com
+  futures_ws_base_url: wss://fstream.binance.com
+
+backfill:
+  interval: 1m
+  days: 30
+  limit_per_call: 1000
+
+orderbook:
+  depth_levels: 20
+  snapshot_interval_seconds: 1
+
+storage:
+  data_dir: data
+  sqlite_path: data/metadata.db
+  flush_rows: 500
+
+runtime:
+  http_timeout_seconds: 15
+  ws_reconnect_max_seconds: 30
+  log_level: INFO
+
+field_mapping:
+  ohlcv:
+    timestamp: exchangeTimestamp
+    open: open
+    high: high
+    low: low
+    close: close
+    volume: volume
+  order_book:
+    timestamp: exchangeTimestamp
+    side: isBuySide
+    price: price
+    volume: volume
+  trade:
+    timestamp: exchangeTimestamp
+    ask_price: ask_price
+    ask_volume: ask_volume
+    ask_num_orders: ask_numOrders
+    bid_price: bid_price
+    bid_volume: bid_volume
+    bid_num_orders: bid_numOrders
